@@ -1,0 +1,11 @@
+{
+  "name": "inscriptions-jce26",
+  "version": "1.0.0",
+  "description": "Inscriptions JCE 26",
+  "scripts": {
+    "dev": "vercel dev"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.45.0"
+  }
+}

@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>AEEMCI Treichville</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+font-family:Arial,sans-serif;
+
+background:
+linear-gradient(
+rgba(0,0,0,0.75),
+rgba(0,0,0,0.75)
+),
+
+url('https://images.unsplash.com/photo-1519817650390-64a93db51149?q=80&w=1974&auto=format&fit=crop');
+
+background-size:cover;
+background-position:center;
+min-height:100vh;
+color:white;
+}
+
+.container{
+width:100%;
+min-height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+padding:30px;
+}
+
+.card{
+width:100%;
+max-width:750px;
+background:rgba(255,255,255,0.08);
+backdrop-filter:blur(10px);
+border-radius:25px;
+padding:40px;
+border:1px solid rgba(255,255,255,0.2);
+box-shadow:0 10px 40px rgba(0,0,0,0.4);
+}
+
+.header{
+text-align:center;
+}
+
+.logo{
+width:120px;
+height:120px;
+object-fit:cover;
+border-radius:50%;
+background:white;
+padding:5px;
+margin-bottom:15px;
+}
+
+.title{
+font-size:18px;
+line-height:1.8;
+font-weight:bold;
+}
+
+.sub{
+margin-top:15px;
+color:#ffd166;
+line-height:1.7;
+}
+
+.event{
+text-align:center;
+margin:30px 0;
+}
+
+.event img{
+width:230px;
+margin-bottom:20px;
+}
+
+.event h1{
+color:#ffd166;
+margin-bottom:20px;
+font-size:34px;
+}
+
+.event p{
+line-height:1.8;
+font-size:17px;
+}
+
+form{
+margin-top:30px;
+}
+
+input,
+select{
+width:100%;
+padding:16px;
+margin-bottom:15px;
+border:none;
+border-radius:10px;
+font-size:16px;
+outline:none;
+}
+
+button{
+width:100%;
+padding:16px;
+border:none;
+border-radius:10px;
+background:#198754;
+color:white;
+font-size:18px;
+cursor:pointer;
+}
+
+.footer{
+text-align:center;
+margin-top:30px;
+color:#ddd;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="card" id="card">
+
+<div class="header">
+
+<img src="logo.jpeg" class="logo">
+
+<div class="title">
+
+A.E.E.M.C.I <br>
+
+Association des Élèves et Étudiants Musulmans de Côte d’Ivoire <br>
+
+Secrétariat Régional Abidjan Sud <br>
+
+Sous-comité de Treichville
+
+</div>
+
+<div class="sub">
+
+50 ans d'engagement, de fraternité et d'excellence.
+
+</div>
+
+</div>
+
+<div class="event">
+
+<img src="journee.png">
+
+<h1>
+Journée Culturelle & Excellence Islamique
+</h1>
+
+<p>
+
+Veuillez renseigner vos informations afin de confirmer votre présence.
+
+</p>
+
+</div>
+
+<form id="form">
+
+<input
+type="text"
+id="nom"
+placeholder="Nom"
+required>
+
+<input
+type="text"
+id="prenom"
+placeholder="Prénom"
+required>
+
+<input
+type="text"
+id="structure"
+placeholder="Structure"
+required>
+
+<select id="sexe" required>
+
+<option value="">
+-- Genre --
+</option>
+
+<option value="Frère">
+Frère
+</option>
+
+<option value="Sœur">
+Sœur
+</option>
+
+</select>
+
+<input
+type="text"
+id="numero"
+placeholder="Numéro WhatsApp"
+required>
+
+<button type="submit">
+Soumettre
+</button>
+
+</form>
+
+<div class="footer">
+AEEMCI S/C Treichville JCE © 2026
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+document
+.getElementById("form")
+.addEventListener("submit", async (e)=>{
+
+e.preventDefault();
+
+try{
+
+const data = {
+
+nom:
+document.getElementById("nom").value,
+
+prenom:
+document.getElementById("prenom").value,
+
+structure:
+document.getElementById("structure").value,
+
+sexe:
+document.getElementById("sexe").value,
+
+numero:
+document.getElementById("numero").value
+
+};
+
+const response =
+await fetch("/api/inscription",{
+
+method:"POST",
+
+headers:{
+"Content-Type":"application/json"
+},
+
+body:JSON.stringify(data)
+
+});
+
+const result =
+await response.json();
+
+if(result.success){
+
+document
+.getElementById("card")
+.innerHTML = `
+
+<div style="text-align:center;padding:30px;">
+
+<img
+src="journee.png"
+style="width:220px;margin-bottom:20px;">
+
+<h1 style="
+color:#ffd166;
+margin-bottom:20px;
+font-size:40px;
+">
+Merci
+</h1>
+
+<p style="
+line-height:2;
+font-size:18px;
+">
+
+Le Sous-comité de Treichville vous remercie sincèrement pour votre présence.
+
+<br><br>
+
+✨ Qu’Allah vous récompense abondamment.
+
+</p>
+
+</div>
+
+`;
+
+}else{
+
+alert("Erreur serveur");
+
+console.log(result);
+
+}
+
+}catch(err){
+
+console.log(err);
+
+alert("Erreur réseau");
+
+}
+
+});
+
+</script>
+
+</body>
+</html>

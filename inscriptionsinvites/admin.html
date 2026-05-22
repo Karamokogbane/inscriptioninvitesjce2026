@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+
+<meta charset="UTF-8">
+
+<title>Dashboard Admin</title>
+
+<style>
+
+body{
+font-family:Arial;
+background:#f4f4f4;
+padding:20px;
+}
+
+h1{
+text-align:center;
+color:#198754;
+margin-bottom:30px;
+}
+
+.card{
+background:white;
+padding:20px;
+border-radius:15px;
+margin-bottom:15px;
+box-shadow:0 5px 15px rgba(0,0,0,0.1);
+}
+
+.nom{
+font-size:22px;
+color:#198754;
+font-weight:bold;
+}
+
+.info{
+margin-top:10px;
+font-size:16px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h1>
+Dashboard des invités
+</h1>
+
+<h2 id="total"></h2>
+
+<div id="contenu"></div>
+
+<script>
+
+async function charger(){
+
+const response =
+await fetch("/api/participants");
+
+const data =
+await response.json();
+
+document
+.getElementById("total")
+.innerHTML =
+"Total inscrits : " + data.length;
+
+const contenu =
+document.getElementById("contenu");
+
+contenu.innerHTML = "";
+
+data.forEach((p)=>{
+
+contenu.innerHTML += `
+
+<div class="card">
+
+<div class="nom">
+
+${p.nom} ${p.prenom}
+
+</div>
+
+<div class="info">
+👤 ${p.sexe}
+</div>
+
+<div class="info">
+Structure : ${p.structure}
+</div>
+
+<div class="info">
+Numéro : ${p.numero}
+</div>
+
+<div class="info">
+Date : ${p.date}
+</div>
+
+</div>
+
+`;
+
+});
+
+}
+
+charger();
+
+setInterval(charger,3000);
+
+</script>
+
+</body>
+</html>
